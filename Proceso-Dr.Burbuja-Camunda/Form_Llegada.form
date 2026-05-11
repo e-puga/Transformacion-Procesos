@@ -1,0 +1,69 @@
+{
+  "components": [
+    {
+      "text": "# Registro de Asistencia\nBienvenido . Verifique sus datos para confirmar su llegada.",
+      "type": "text",
+      "id": "Field_Header",
+      "layout": {
+        "row": "Row_0j89gjl"
+      }
+    },
+    {
+      "label": "Número de Cédula",
+      "type": "textfield",
+      "id": "Field_Cedula",
+      "key": "identificacion",
+      "readonly": false,
+      "layout": {
+        "row": "Row_1"
+      }
+    },
+    {
+      "text": "**Paciente:** {{nombre}} {{apellido}}\n**Identificación:** {{identificacion}}\n**Especialidad:** {{especialidad}}\n**Cita Programada:** {{fecha_agendamiento}}",
+      "type": "text",
+      "id": "Field_ResumenCita",
+      "layout": {
+        "row": "Row_1udsfys"
+      }
+    },
+    {
+      "height": 20,
+      "type": "spacer",
+      "id": "Field_Spacer1",
+      "layout": {
+        "row": "Row_0tcb8gc"
+      }
+    },
+    {
+      "label": "Confirmo que me encuentro presente en el hospital",
+      "type": "checkbox",
+      "id": "Field_CheckConfirm",
+      "key": "asiste",
+      "description": "Marque esta casilla para notificar a enfermería",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_0f4xqni"
+      }
+    },
+    {
+      "label": "CONFIRMAR MI LLEGADA",
+      "action": "submit",
+      "type": "button",
+      "id": "Field_BtnSubmit",
+      "layout": {
+        "row": "Row_Button"
+      }
+    }
+  ],
+  "type": "default",
+  "id": "Form_Llegada",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.9.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.46.1"
+  },
+  "schemaVersion": 19
+}

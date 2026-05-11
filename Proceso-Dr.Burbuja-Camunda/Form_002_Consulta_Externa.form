@@ -1,0 +1,707 @@
+{
+  "components": [
+    {
+      "text": "## MOTIVO DE CONSULTA",
+      "type": "text",
+      "layout": {
+        "row": "Row_motivo_title",
+        "columns": null
+      },
+      "id": "Field_motivo_title"
+    },
+    {
+      "label": "Motivo de Consulta",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_motivo_1",
+        "columns": null
+      },
+      "id": "Field_motivo_text",
+      "key": "002_MOTIVOCONSULTA"
+    },
+    {
+      "label": "Tipo de consulta",
+      "values": [
+        {
+          "label": "PRIMERA",
+          "value": "PRIMERA"
+        },
+        {
+          "label": "SUBSECUENTE",
+          "value": "SUBSECUENTE"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_motivo_2",
+        "columns": null
+      },
+      "id": "Field_tipo_consulta",
+      "key": "002_Tipo_de_consulta"
+    },
+    {
+      "type": "separator",
+      "layout": {
+        "row": "Row_sep_1",
+        "columns": null
+      },
+      "id": "Field_sep_1"
+    },
+    {
+      "text": "## ENFERMEDAD O PROBLEMA ACTUAL",
+      "type": "text",
+      "layout": {
+        "row": "Row_enfermedad_title",
+        "columns": null
+      },
+      "id": "Field_enfermedad_title"
+    },
+    {
+      "label": "Descripción de la Enfermedad",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_enfermedad_1",
+        "columns": null
+      },
+      "id": "Field_enfermedad_text",
+      "key": "002_ENFERMEDAD_O_PROBLEMA_ACTUAL"
+    },
+    {
+      "type": "separator",
+      "layout": {
+        "row": "Row_sep_2",
+        "columns": null
+      },
+      "id": "Field_sep_2"
+    },
+    {
+      "text": "## CONSTANTES VITALES Y ANTROPOMETRÍA",
+      "type": "text",
+      "layout": {
+        "row": "Row_vitales_title",
+        "columns": null
+      },
+      "id": "Field_vitales_title"
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Fecha",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_vitales_1",
+        "columns": null
+      },
+      "id": "Field_fecha",
+      "key": "002_FECHA"
+    },
+    {
+      "subtype": "time",
+      "timeLabel": "Hora",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_vitales_1",
+        "columns": null
+      },
+      "id": "Field_hora",
+      "key": "002_HORA"
+    },
+    {
+      "label": "Perímetro Abdominal (cm)",
+      "type": "number",
+      "layout": {
+        "row": "Row_vitales_1",
+        "columns": null
+      },
+      "id": "Field_perimetro",
+      "key": "002_Perimetro_Abdominal_cm"
+    },
+    {
+      "label": "Hemoglobina capilar (g/dl)",
+      "type": "number",
+      "layout": {
+        "row": "Row_vitales_1",
+        "columns": null
+      },
+      "id": "Field_hemoglobina",
+      "key": "002_Hemoglobina_capilar_g_dl"
+    },
+    {
+      "label": "Glucosa capilar (mg/dl)",
+      "type": "number",
+      "layout": {
+        "row": "Row_vitales_1",
+        "columns": null
+      },
+      "id": "Field_glucosa",
+      "key": "002_Glucosa_capilar_mg_dl"
+    },
+    {
+      "type": "separator",
+      "layout": {
+        "row": "Row_sep_3",
+        "columns": null
+      },
+      "id": "Field_sep_3"
+    },
+    {
+      "text": "## REVISIÓN ACTUAL DE ÓRGANOS Y SISTEMAS",
+      "type": "text",
+      "layout": {
+        "row": "Row_rev_actual_title",
+        "columns": null
+      },
+      "id": "Field_rev_actual_title"
+    },
+    {
+      "label": "PIEL - ANEXOS",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_rev_actual_1",
+        "columns": null
+      },
+      "id": "Field_ra_piel",
+      "key": "002_ACTUAL_PIEL_ANEXOS"
+    },
+    {
+      "label": "ÓRGANOS DE LOS SENTIDOS",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_rev_actual_1",
+        "columns": null
+      },
+      "id": "Field_ra_organos",
+      "key": "002_ACTUAL_ORGANOS_DE_LOS_SENTIDOS"
+    },
+    {
+      "label": "RESPIRATORIO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_rev_actual_1",
+        "columns": null
+      },
+      "id": "Field_ra_resp",
+      "key": "002_ACTUAL_RESPIRATORIO"
+    },
+    {
+      "label": "CARDIO - VASCULAR",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_rev_actual_1",
+        "columns": null
+      },
+      "id": "Field_ra_cardio",
+      "key": "002_ACTUAL_CARDIO_VASCULAR"
+    },
+    {
+      "label": "DIGESTIVO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_rev_actual_1",
+        "columns": null
+      },
+      "id": "Field_ra_diges",
+      "key": "002_ACTUAL_DIGESTIVO"
+    },
+    {
+      "label": "GENITO - URINARIO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_rev_actual_2",
+        "columns": null
+      },
+      "id": "Field_ra_genito",
+      "key": "002_ACTUAL_GENITO_URINARIO"
+    },
+    {
+      "label": "MÚSCULO - ESQUELÉTICO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_rev_actual_2",
+        "columns": null
+      },
+      "id": "Field_ra_musculo",
+      "key": "002_ACTUAL_MUSCULO_ESQUELETICO"
+    },
+    {
+      "label": "ENDOCRINO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_rev_actual_2",
+        "columns": null
+      },
+      "id": "Field_ra_endo",
+      "key": "002_ACTUAL_ENDOCRINO"
+    },
+    {
+      "label": "HEMO - LINFÁTICO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_rev_actual_2",
+        "columns": null
+      },
+      "id": "Field_ra_hemo",
+      "key": "002_ACTUAL_HEMO_LINFATICO"
+    },
+    {
+      "label": "NERVIOSO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_rev_actual_2",
+        "columns": null
+      },
+      "id": "Field_ra_nervioso",
+      "key": "002_ACTUAL_NERVIOSO"
+    },
+    {
+      "label": "Descripción de Sistemas",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_rev_actual_3",
+        "columns": null
+      },
+      "id": "Field_ra_desc",
+      "key": "002_ACTUAL_DESCR"
+    },
+    {
+      "type": "separator",
+      "layout": {
+        "row": "Row_sep_4",
+        "columns": null
+      },
+      "id": "Field_sep_4"
+    },
+    {
+      "text": "## EXAMEN FÍSICO REGIONAL",
+      "type": "text",
+      "layout": {
+        "row": "Row_ex_reg_title",
+        "columns": null
+      },
+      "id": "Field_ex_reg_title"
+    },
+    {
+      "label": "PIEL - FANERAS",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_1",
+        "columns": null
+      },
+      "id": "Field_er_piel",
+      "key": "002_PIEL_FANERAS"
+    },
+    {
+      "label": "CABEZA",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_1",
+        "columns": null
+      },
+      "id": "Field_er_cabeza",
+      "key": "002_CABEZA"
+    },
+    {
+      "label": "OJOS",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_1",
+        "columns": null
+      },
+      "id": "Field_er_ojos",
+      "key": "002_OJOS"
+    },
+    {
+      "label": "OÍDOS",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_1",
+        "columns": null
+      },
+      "id": "Field_er_oidos",
+      "key": "002_OIDOS"
+    },
+    {
+      "label": "NARIZ",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_1",
+        "columns": null
+      },
+      "id": "Field_er_nariz",
+      "key": "002_NARIZ"
+    },
+    {
+      "label": "BOCA",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_2",
+        "columns": null
+      },
+      "id": "Field_er_boca",
+      "key": "002_BOCA"
+    },
+    {
+      "label": "OROFARINGE",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_2",
+        "columns": null
+      },
+      "id": "Field_er_oro",
+      "key": "002_OROFARINGE"
+    },
+    {
+      "label": "CUELLO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_2",
+        "columns": null
+      },
+      "id": "Field_er_cuello",
+      "key": "002_CUELLO"
+    },
+    {
+      "label": "AXILAS - MAMAS",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_2",
+        "columns": null
+      },
+      "id": "Field_er_axilas",
+      "key": "002_AXILAS_MAMAS"
+    },
+    {
+      "label": "TÓRAX",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_2",
+        "columns": null
+      },
+      "id": "Field_er_torax",
+      "key": "002_TORAX"
+    },
+    {
+      "label": "ABDOMEN",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_3",
+        "columns": null
+      },
+      "id": "Field_er_abdomen",
+      "key": "002_ABDOMEN"
+    },
+    {
+      "label": "COLUMNA VERTEBRAL",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_3",
+        "columns": null
+      },
+      "id": "Field_er_columna",
+      "key": "002_COLUMNA_VERTEBRAL"
+    },
+    {
+      "label": "INGLE-PERINÉ",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_3",
+        "columns": null
+      },
+      "id": "Field_er_ingle",
+      "key": "002_INGLE_PERINE"
+    },
+    {
+      "label": "MIEMBROS SUPERIORES",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_3",
+        "columns": null
+      },
+      "id": "Field_er_msup",
+      "key": "002_MIEMBROS_SUPERIORES"
+    },
+    {
+      "label": "MIEMBROS INFERIORES",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_reg_3",
+        "columns": null
+      },
+      "id": "Field_er_minf",
+      "key": "002_MIEMBROS_INFERIORES"
+    },
+    {
+      "type": "separator",
+      "layout": {
+        "row": "Row_sep_5",
+        "columns": null
+      },
+      "id": "Field_sep_5"
+    },
+    {
+      "text": "## EXAMEN FÍSICO SISTÉMICO",
+      "type": "text",
+      "layout": {
+        "row": "Row_ex_sis_title",
+        "columns": null
+      },
+      "id": "Field_ex_sis_title"
+    },
+    {
+      "label": "ÓRGANOS DE LOS SENTIDOS",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_sis_1",
+        "columns": null
+      },
+      "id": "Field_es_organos",
+      "key": "002_ORGANOS_DE_LOS_SENTIDOS"
+    },
+    {
+      "label": "RESPIRATORIO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_sis_1",
+        "columns": null
+      },
+      "id": "Field_es_resp",
+      "key": "002_RESPIRATORIO"
+    },
+    {
+      "label": "CARDIO - VASCULAR",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_sis_1",
+        "columns": null
+      },
+      "id": "Field_es_cardio",
+      "key": "002_CARDIO_VASCULAR"
+    },
+    {
+      "label": "DIGESTIVO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_sis_1",
+        "columns": null
+      },
+      "id": "Field_es_diges",
+      "key": "002_DIGESTIVO"
+    },
+    {
+      "label": "GENITAL",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_sis_1",
+        "columns": null
+      },
+      "id": "Field_es_genital",
+      "key": "002_GENITAL"
+    },
+    {
+      "label": "URINARIO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_sis_1",
+        "columns": null
+      },
+      "id": "Field_es_urinario",
+      "key": "002_URINARIO"
+    },
+    {
+      "label": "MÚSCULO - ESQUELÉTICO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_sis_2",
+        "columns": null
+      },
+      "id": "Field_es_musculo",
+      "key": "002_MUSCULO_ESQUELETICO"
+    },
+    {
+      "label": "ENDÓCRINO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_sis_2",
+        "columns": null
+      },
+      "id": "Field_es_endo",
+      "key": "002_ENDOCRINO"
+    },
+    {
+      "label": "HEMO - LINFÁTICO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_sis_2",
+        "columns": null
+      },
+      "id": "Field_es_hemo",
+      "key": "002_HEMO_LINFATICO"
+    },
+    {
+      "label": "NEUROLÓGICO",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_ex_sis_2",
+        "columns": null
+      },
+      "id": "Field_es_neuro",
+      "key": "002_NEUROLOGICO"
+    },
+    {
+      "label": "Descripción de la patología",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_ex_sis_3",
+        "columns": null
+      },
+      "id": "Field_es_desc",
+      "key": "002_Descripcion_patologia"
+    },
+    {
+      "type": "separator",
+      "layout": {
+        "row": "Row_sep_6",
+        "columns": null
+      },
+      "id": "Field_sep_6"
+    },
+    {
+      "text": "## PLAN DE TRATAMIENTO",
+      "type": "text",
+      "layout": {
+        "row": "Row_tratamiento_title",
+        "columns": null
+      },
+      "id": "Field_tratamiento_title"
+    },
+    {
+      "label": "Plan de Tratamiento",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_tratamiento_1",
+        "columns": null
+      },
+      "id": "Field_tratamiento_text",
+      "key": "PLAN_DE_TRATAMIENTO",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "type": "separator",
+      "layout": {
+        "row": "Row_sep_envio",
+        "columns": null
+      },
+      "id": "Field_sep_envio"
+    },
+    {
+      "text": "### Opciones de Entrega al Paciente",
+      "type": "text",
+      "layout": {
+        "row": "Row_envio_title",
+        "columns": null
+      },
+      "id": "Field_envio_title"
+    },
+    {
+      "label": "Notificar al paciente al finalizar",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_envio_opcion",
+        "columns": 7
+      },
+      "id": "Field_check_envio_digital",
+      "key": "enviar_docs_digitales"
+    },
+    {
+      "label": "Canal de envío (Seleccione si activó la casilla anterior)",
+      "values": [
+        {
+          "label": "WhatsApp",
+          "value": "WHATSAPP"
+        },
+        {
+          "label": "Correo Electrónico",
+          "value": "EMAIL"
+        },
+        {
+          "label": "Ambos",
+          "value": "AMBOS"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_envio_opcion",
+        "columns": null
+      },
+      "id": "Field_0dpx1th",
+      "key": "canal_envio_docs",
+      "conditional": {
+        "hide": "= enviar_docs_digitales != true"
+      }
+    },
+    {
+      "type": "separator",
+      "layout": {
+        "row": "Row_sep_acciones",
+        "columns": null
+      },
+      "id": "Field_sep_acciones"
+    },
+    {
+      "label": "Guardar (Borrador)",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_acciones_finales",
+        "columns": null
+      },
+      "id": "Field_btn_guardar",
+      "key": "accion_guardar"
+    },
+    {
+      "label": "Imprimir HCE",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_acciones_finales",
+        "columns": null
+      },
+      "id": "Field_btn_imprimir",
+      "key": "accion_imprimir"
+    },
+    {
+      "label": "Finalizar Documento",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_acciones_finales",
+        "columns": null
+      },
+      "id": "Field_btn_finalizar"
+    },
+    {
+      "label": "Reabrir Documento",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_acciones_finales",
+        "columns": null
+      },
+      "id": "Field_btn_reabrir",
+      "key": "accion_reabrir",
+      "conditional": {
+        "hide": "= rol_usuario != 'ADMIN' or estado_documento != 'FINALIZADO'"
+      }
+    }
+  ],
+  "type": "default",
+  "id": "Form_002_Consulta_Externa",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.9.0",
+  "schemaVersion": 19,
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.46.1"
+  }
+}

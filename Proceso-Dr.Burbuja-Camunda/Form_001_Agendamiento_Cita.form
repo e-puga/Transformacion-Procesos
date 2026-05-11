@@ -1,0 +1,155 @@
+{
+  "components": [
+    {
+      "text": "# Agendamiento de cita",
+      "type": "text",
+      "layout": {
+        "row": "Row_0thdtpe",
+        "columns": null
+      },
+      "id": "Field_0herasy"
+    },
+    {
+      "label": "Identificación",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_11rgzzn",
+        "columns": null
+      },
+      "id": "Field_1s6qrlb",
+      "key": "identificacion",
+      "description": "Ingresa tu número de identificación",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Nombre",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1vjy6wv",
+        "columns": null
+      },
+      "id": "Field_0s030ro",
+      "key": "nombre",
+      "description": "Ingresa tu nombre",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Apellido",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1vjy6wv",
+        "columns": null
+      },
+      "id": "Field_0rt8ngj",
+      "key": "apellido",
+      "description": "Ingresa tu apellido",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Celular",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0pe6kuo",
+        "columns": null
+      },
+      "id": "Field_0qe2at4",
+      "key": "celular",
+      "description": "Ingresa tu numero de celular",
+      "defaultValue": "0",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Correo electrónico",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0pe6kuo",
+        "columns": null
+      },
+      "id": "Field_0ayxb3u",
+      "key": "email",
+      "validate": {
+        "required": true
+      },
+      "description": "Ingresa tu correo"
+    },
+    {
+      "label": "Edad",
+      "type": "number",
+      "layout": {
+        "row": "Row_0pe6kuo",
+        "columns": null
+      },
+      "id": "Field_18xn4rk",
+      "key": "edad",
+      "description": "Ingresa tu edad",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Especialidad",
+      "values": [
+        {
+          "label": "MEDICINA GENERAL",
+          "value": "MEDICINA GENERAL"
+        },
+        {
+          "label": "OPTOMETRIA",
+          "value": "OPTOMETRIA"
+        },
+        {
+          "label": "CONSULTA EXTERNA",
+          "value": "CONSULTA EXTERNA"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_05loz9u",
+        "columns": null
+      },
+      "id": "Field_14v27vd",
+      "key": "especialidad",
+      "description": "Escoge la especialidad",
+      "defaultValue": "MEDICINA GENERAL",
+      "searchable": false,
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Fecha Agendamiento",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_05loz9u",
+        "columns": null
+      },
+      "id": "Field_0lql3c1",
+      "key": "fecha_agendamiento",
+      "description": "Ingresa tu fecha de agendamiento",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15
+    }
+  ],
+  "type": "default",
+  "id": "Form_1akupmz",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.9.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.46.1"
+  },
+  "schemaVersion": 19
+}

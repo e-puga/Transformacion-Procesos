@@ -1,0 +1,13 @@
+==========================
+Referencias
+==========================
+
+
+--Creación ID correo
+https://console.cloud.google.com/auth/clients/create?previousPage=%2Fapis%2Fcredentials%3Fproject%3Dllm-ia-450703&project=llm-ia-450703
+
+--Pagina referencia EvoAPI
+https://juandavid.site/
+
+--EvoAPI
+https://www.youtube.com/watch?v=9olz2VWIm-M

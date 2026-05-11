@@ -1,0 +1,126 @@
+{
+  "components": [
+    {
+      "text": "## CONSTANTES VITALES Y ANTROPOMETRÍA",
+      "type": "text",
+      "layout": { "row": "Row_cv_title", "columns": null },
+      "id": "Field_cv_title"
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Fecha",
+      "type": "datetime",
+      "layout": { "row": "Row_cv_fecha_hora", "columns": null },
+      "id": "Field_cv_fecha",
+      "key": "002CV_FECHA"
+    },
+    {
+      "subtype": "time",
+      "timeLabel": "Hora",
+      "type": "datetime",
+      "layout": { "row": "Row_cv_fecha_hora", "columns": null },
+      "id": "Field_cv_hora",
+      "key": "002CV_HORA"
+    },
+    {
+      "type": "separator",
+      "layout": { "row": "Row_sep_cv_1", "columns": null },
+      "id": "Field_sep_cv_1"
+    },
+    {
+      "label": "Temperatura (°C)",
+      "type": "number",
+      "layout": { "row": "Row_cv_signos_1", "columns": null },
+      "id": "Field_cv_temp",
+      "key": "002CV_Temperatura_C"
+    },
+    {
+      "label": "Presión Arterial (mmHg)",
+      "type": "textfield",
+      "layout": { "row": "Row_cv_signos_1", "columns": null },
+      "id": "Field_cv_presion",
+      "key": "002CV_Presion_Arterial_mmHg"
+    },
+    {
+      "label": "Pulso / min",
+      "type": "number",
+      "layout": { "row": "Row_cv_signos_1", "columns": null },
+      "id": "Field_cv_pulso",
+      "key": "002CV_Pulso_min"
+    },
+    {
+      "label": "Frecuencia Respiratoria",
+      "type": "number",
+      "layout": { "row": "Row_cv_signos_2", "columns": null },
+      "id": "Field_cv_frec_resp",
+      "key": "002CV_Frecuencia_Respiratoria"
+    },
+    {
+      "label": "Pulsioximetría (%)",
+      "type": "number",
+      "layout": { "row": "Row_cv_signos_2", "columns": null },
+      "id": "Field_cv_saturacion",
+      "key": "002CV_Pulsioximetria"
+    },
+    {
+      "type": "separator",
+      "layout": { "row": "Row_sep_cv_2", "columns": null },
+      "id": "Field_sep_cv_2"
+    },
+    {
+      "label": "Peso (Kg)",
+      "type": "number",
+      "layout": { "row": "Row_cv_antropometria", "columns": null },
+      "id": "Field_cv_peso",
+      "key": "002CV_Peso_kg"
+    },
+    {
+      "label": "Talla (cm)",
+      "type": "number",
+      "layout": { "row": "Row_cv_antropometria", "columns": null },
+      "id": "Field_cv_talla",
+      "key": "002CV_Talla_cm"
+    },
+    {
+      "type": "separator",
+      "layout": { "row": "Row_sep_cv_acciones", "columns": null },
+      "id": "Field_sep_cv_acciones"
+    },
+    {
+      "label": "Guardar (Borrador)",
+      "type": "button",
+      "layout": { "row": "Row_cv_acciones_finales", "columns": null },
+      "id": "Field_btn_cv_guardar",
+      "key": "accion_guardar"
+    },
+    {
+      "label": "Imprimir HCE",
+      "type": "button",
+      "layout": { "row": "Row_cv_acciones_finales", "columns": null },
+      "id": "Field_btn_cv_imprimir",
+      "key": "accion_imprimir"
+    },
+    {
+      "label": "Finalizar Documento",
+      "action": "submit",
+      "type": "button",
+      "layout": { "row": "Row_cv_acciones_finales", "columns": null },
+      "id": "Field_btn_cv_finalizar"
+    },
+    {
+      "label": "Reabrir Documento",
+      "type": "button",
+      "layout": { "row": "Row_cv_acciones_finales", "columns": null },
+      "id": "Field_btn_cv_reabrir",
+      "key": "accion_reabrir",
+      "conditional": {
+        "hide": "= rol_usuario != 'ADMIN' or estado_documento != 'FINALIZADO'"
+      }
+    }
+  ],
+  "type": "default",
+  "id": "Form_002CV_Constantes_Vitales",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.9.0",
+  "schemaVersion": 19
+}

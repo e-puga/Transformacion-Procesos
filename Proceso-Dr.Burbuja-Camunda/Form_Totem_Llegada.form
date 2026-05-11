@@ -1,0 +1,78 @@
+{
+  "components": [
+    {
+      "text": "# Registro de Asistencia",
+      "type": "text",
+      "id": "Field_Header",
+      "layout": {
+        "row": "Row_1rfrtqw"
+      }
+    },
+    {
+      "type": "table",
+      "layout": {
+        "row": "Row_1fy30l1",
+        "columns": null
+      },
+      "label": "Table",
+      "dataSource": "=Form_1akupmz",
+      "rowCount": 10,
+      "id": "Field_1vhlkob",
+      "columns": [
+        {
+          "label": "Identificascion",
+          "key": "identificacion"
+        },
+        {
+          "label": "Nombre",
+          "key": "nombre"
+        },
+        {
+          "key": "fecha_agendamiento",
+          "label": "Fecha Agendamiento"
+        },
+        {
+          "key": "telefono",
+          "label": "Celular"
+        },
+        {
+          "label": "Especialidad",
+          "key": "especialidad"
+        }
+      ]
+    },
+    {
+      "label": "SI",
+      "action": "submit",
+      "type": "button",
+      "id": "Field_BtnSubmit",
+      "conditional": {
+        "hide": "= true"
+      },
+      "layout": {
+        "row": "Row_0azc08y",
+        "columns": 8
+      }
+    },
+    {
+      "label": "NO",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1v2r466",
+        "columns": 8
+      },
+      "id": "Field_1bmg4zu",
+      "conditional": {
+        "hide": "= false"
+      }
+    }
+  ],
+  "type": "default",
+  "id": "Form_Totem_Llegada",
+  "schemaVersion": 19,
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.46.1"
+  }
+}

@@ -1,0 +1,674 @@
+{
+  "name": "Notificacion Automatica",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "// Loop sobre todos los items\nfor (const item of $input.all()) {\n\n  // Obtener teléfono desde query\n  const telefono = String(item.json.query.telefono || '');\n\n  // Limpiar caracteres no numéricos y obtener últimos 9 dígitos\n  const ultimos9 = telefono.replace(/\\D/g, '').slice(-9);\n\n  // Guardar resultado\n  item.json.telefono9Digitos = ultimos9;\n}\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -896,
+        -176
+      ],
+      "id": "62a3ddea-a3cb-4232-bfb6-986eb8f9e7bd",
+      "name": "Extraer_NumTelefono"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "EnvioNotificacion",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1328,
+        -480
+      ],
+      "id": "1fc016d4-7bac-4462-83c7-141533e3d63e",
+      "name": "Webhook_SetMessage",
+      "webhookId": "69a30aea-db64-4087-8ffd-2cd72d53e439"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -288,
+        -480
+      ],
+      "id": "dd880faa-15fc-41df-826c-5d30039cf17e",
+      "name": "FiltraDatos"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://host.docker.internal:8081/message/sendText/bot1",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "69EB0CEB4385-415A-A81A-1BAA819AF5FA"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "=593{{ $json.telefono9Digitos }}@s.whatsapp.net"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.query.mensaje }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        512,
+        -288
+      ],
+      "id": "a8ffc6fe-866d-4305-afa6-99b9c7813693",
+      "name": "HTTP Request_Whatsapp"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "fc6c9dc4-79bf-4b84-b6a7-0ac0baa3ed5e",
+              "leftValue": "={{ $json.query.estado }}",
+              "rightValue": "NUEVO",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -672,
+        -176
+      ],
+      "id": "766cf6ff-75db-4359-9f2e-0bedab227b99",
+      "name": "¿Es Nuevo?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c8b098fe-9fa2-4f10-9aba-20e050298f80",
+              "name": "query.telefono",
+              "value": "={{ $json.query.telefono }}",
+              "type": "string"
+            },
+            {
+              "id": "c539cbba-a777-4a64-a0ec-469c1404dda9",
+              "name": "query.especialidad",
+              "value": "={{ $json.query.especialidad }}",
+              "type": "string"
+            },
+            {
+              "id": "b578f923-ab53-4006-b1e2-37bb3db60392",
+              "name": "query.fecha",
+              "value": "={{ $json.query.fecha }}",
+              "type": "string"
+            },
+            {
+              "id": "38ec09a9-493e-44c3-99fe-e58847fe29ea",
+              "name": "query.paciente",
+              "value": "={{ $json.query.paciente }}",
+              "type": "string"
+            },
+            {
+              "id": "f1764794-084c-489c-9b9e-f2b479314ffa",
+              "name": "query.estado",
+              "value": "={{ $json.query.estado }}",
+              "type": "string"
+            },
+            {
+              "id": "111f0ef4-7203-47b5-a1d4-bcf4ed01f055",
+              "name": "query.tipo_notificacion",
+              "value": "={{ $json.query.tipo_notificacion }}",
+              "type": "string"
+            },
+            {
+              "id": "1d0baac9-2dd9-45b7-b1fe-97895ef0b7fb",
+              "name": "query.tratamiento",
+              "value": "={{ $json.query.tratamiento }}",
+              "type": "string"
+            },
+            {
+              "id": "95620fe2-8fce-400f-9bcb-91f4726188f6",
+              "name": "query.correo",
+              "value": "={{ $json.query.correo }}",
+              "type": "string"
+            },
+            {
+              "id": "aa46adb1-647b-4dc4-902d-e66da5293f6d",
+              "name": "query.mensaje",
+              "value": "={{ $json.query.mensaje }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1104,
+        -176
+      ],
+      "id": "b9448b4d-5654-4686-a4d1-40cda0dcca32",
+      "name": "Filtrar datos"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "76235650-5510-4237-9ba6-dba8c3fd3b90",
+              "name": "query.telefono",
+              "value": "={{ $json.query.telefono }}",
+              "type": "string"
+            },
+            {
+              "id": "1aea0aa0-5b1b-4618-a9c2-934dad3f2fe1",
+              "name": "query.especialidad",
+              "value": "={{ $json.query.especialidad }}",
+              "type": "string"
+            },
+            {
+              "id": "1b4511b6-d733-411b-8f85-b34f3e3db411",
+              "name": "query.fecha",
+              "value": "={{ $json.query.fecha }}",
+              "type": "string"
+            },
+            {
+              "id": "f2b491de-a52f-4b95-b9b0-f514d3202f11",
+              "name": "query.paciente",
+              "value": "={{ $json.query.paciente }}",
+              "type": "string"
+            },
+            {
+              "id": "a1f30e10-caf4-4935-9dfb-32d44a0a69ab",
+              "name": "query.estado",
+              "value": "={{ $json.query.estado }}",
+              "type": "string"
+            },
+            {
+              "id": "897da11a-a6bf-4029-b4be-89f8671c0337",
+              "name": "query.mensaje",
+              "value": "=Hola {{ $('Webhook Notificacion Camunda').item.json.query.paciente }}.\nHemos recibido correctamente su solicitud de cita médica y actualmente se encuentra en proceso de validación.\n\nDetalle de la solicitud:\nEspecialidad: {{ $('Webhook Notificacion Camunda').item.json.query.especialidad }}   \nAgendamiento: {{ $('Webhook Notificacion Camunda').item.json.query.fecha }}\n\nGracias por confiar en nosotros en Dr. Burbuja. En breve nos pondremos en contacto con usted para confirmar su cita.",
+              "type": "string"
+            },
+            {
+              "id": "d502a957-be69-403b-8f3b-86c4260b6356",
+              "name": "telefono9Digitos",
+              "value": "={{ $json.telefono9Digitos }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        32,
+        -320
+      ],
+      "id": "8e91a111-f673-4f83-811f-89b9696675ac",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ec913d65-5ce3-42ba-a001-bcb105671a2a",
+              "name": "query.telefono",
+              "value": "={{ $json.query.telefono }}",
+              "type": "string"
+            },
+            {
+              "id": "3cbb3592-553c-4bcc-a9ee-0bc682633e90",
+              "name": "query.especialidad",
+              "value": "={{ $json.query.especialidad }}",
+              "type": "string"
+            },
+            {
+              "id": "bb784dca-a4ab-42cf-971a-6f9a7d6419ad",
+              "name": "query.fecha",
+              "value": "={{ $json.query.fecha }}",
+              "type": "string"
+            },
+            {
+              "id": "c16f307c-c82d-4bee-abd8-7baeacce3655",
+              "name": "query.paciente",
+              "value": "={{ $json.query.paciente }}",
+              "type": "string"
+            },
+            {
+              "id": "556ac198-d546-4b49-8114-42cfad79aed0",
+              "name": "query.estado",
+              "value": "={{ $json.query.estado }}",
+              "type": "string"
+            },
+            {
+              "id": "3532e5a2-c21d-4deb-b8eb-f35a8c5e1c75",
+              "name": "query.tipo_notificacion",
+              "value": "={{ $json.query.tipo_notificacion }}",
+              "type": "string"
+            },
+            {
+              "id": "c5fefb08-23b3-4915-9019-a4d9488777d4",
+              "name": "query.mensaje",
+              "value": "=Hola {{ $json.query.paciente }}\nLe informamos que su consulta ha sido atendida exitosamente por nuestro equipo médico de Dr. Burbuja.\n\n📋 Plan de tratamiento:\n{{ $json.query.tratamiento }}\n\nSi tiene alguna duda o requiere asistencia adicional, estaremos gustosos de ayudarle.\n\nGracias por confiar en nosotros.",
+              "type": "string"
+            },
+            {
+              "id": "8d74e30c-f00d-4688-ae16-8337378cbc5e",
+              "name": "telefono9Digitos",
+              "value": "={{ $json.telefono9Digitos }}",
+              "type": "string"
+            },
+            {
+              "id": "3323b02a-2920-4823-9d83-686cb003e5d2",
+              "name": "query.correo",
+              "value": "={{ $json.query.correo }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        32,
+        -144
+      ],
+      "id": "930e3918-06c8-4fe4-a413-ef7381194ce1",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "NotificacionCamunda",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1328,
+        -176
+      ],
+      "id": "52c120b6-fe93-40e4-b4bd-e07afb066836",
+      "name": "Webhook Notificacion Camunda",
+      "webhookId": "f9556ddb-d68c-48d6-8704-50cc5f66781a"
+    },
+    {
+      "parameters": {
+        "fromEmail": "eduardopugaalvario@gmail.com",
+        "toEmail": "={{ $('Switch').item.json.query.correo }}",
+        "subject": "PLAN DE TRATAMIENTO Dr. Burbuja",
+        "html": "=<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Notificación Médica Dr. Burbuja</title>\n</head>\n\n<body style=\"background-color:#f4f6f9; padding:20px; font-family: Arial, Helvetica, sans-serif;\">\n\n  <div class=\"container\">\n\n    <h1>Notificación de Atención Médica Dr. Burbuja</h1>\n\n    <h2>\n      Hola {{ $json.query.paciente }}\n    </h2>\n\n    <p>\n      Su atención médica ha sido registrada exitosamente.\n    </p>\n\n    <div class=\"card\">\n      <p>\n        <strong>Especialidad:</strong><br>\n        {{ $json.query.especialidad }}\n      </p>\n\n      <p>\n        <strong>Fecha de Atención:</strong><br>\n        {{ $json.query.fecha }}\n      </p>\n\n      <p>\n        <strong>Estado:</strong><br>\n        {{ $json.query.estado }}\n      </p>\n    </div>\n\n    <div class=\"tratamiento\">\n      <h3>Tratamiento Recomendado</h3>\n\n      <p>\n        {{ $json.query.tratamiento }}\n      </p>\n    </div>\n\n    <p class=\"footer\">\n      Gracias por confiar en nuestros servicios médicos.\n    </p>\n\n  </div>\n\n</body>\n</html>\n\n<style>\n\nbody {\n  margin: 0;\n}\n\n.container {\n  max-width: 650px;\n  margin: auto;\n  background-color: #ffffff;\n  padding: 30px;\n  border-radius: 12px;\n  text-align: center;\n  box-shadow: 0px 2px 10px rgba(0,0,0,0.08);\n}\n\nh1 {\n  color: #2c7be5;\n  font-size: 28px;\n  margin-bottom: 10px;\n}\n\nh2 {\n  color: #444444;\n  font-size: 22px;\n  margin-bottom: 25px;\n}\n\np {\n  color: #555555;\n  font-size: 16px;\n  line-height: 1.6;\n}\n\n.card {\n  background-color: #f8f9fc;\n  border-radius: 10px;\n  padding: 20px;\n  margin-top: 25px;\n  margin-bottom: 25px;\n  text-align: left;\n}\n\n.card p {\n  margin-bottom: 18px;\n}\n\n.tratamiento {\n  background-color: #eef6ff;\n  border-left: 5px solid #2c7be5;\n  padding: 20px;\n  border-radius: 8px;\n  text-align: left;\n  margin-top: 20px;\n}\n\n.tratamiento h3 {\n  color: #2c7be5;\n  margin-top: 0;\n}\n\n.footer {\n  margin-top: 30px;\n  font-size: 14px;\n  color: #888888;\n}\n\n</style>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        528,
+        64
+      ],
+      "id": "2aa62794-40e1-4d01-a99d-6852ea877f0b",
+      "name": "Send an Email",
+      "webhookId": "affe1b91-4494-4b40-9dba-43e51ab80103",
+      "credentials": {
+        "smtp": {
+          "id": "RiElvdyttp2c9Xx1",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.query.tipo_notificacion }}",
+                    "rightValue": "=WHATSAPP",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "44193b0f-d0f8-4574-bed2-fe0b5056d8a6"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "dbdb6eae-3cfe-4aeb-a2fd-17fb4e11e55d",
+                    "leftValue": "={{ $json.query.tipo_notificacion }}",
+                    "rightValue": "EMAIL",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f841af0a-4650-4d4e-be09-755f448a0466",
+                    "leftValue": "={{ $json.query.tipo_notificacion }}",
+                    "rightValue": "AMBOS",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -400,
+        -64
+      ],
+      "id": "5c5d597b-5b88-4a76-bf6b-9b6b178cc936",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ec913d65-5ce3-42ba-a001-bcb105671a2a",
+              "name": "query.telefono",
+              "value": "={{ $json.query.telefono }}",
+              "type": "string"
+            },
+            {
+              "id": "3cbb3592-553c-4bcc-a9ee-0bc682633e90",
+              "name": "query.especialidad",
+              "value": "={{ $json.query.especialidad }}",
+              "type": "string"
+            },
+            {
+              "id": "bb784dca-a4ab-42cf-971a-6f9a7d6419ad",
+              "name": "query.fecha",
+              "value": "={{ $json.query.fecha }}",
+              "type": "string"
+            },
+            {
+              "id": "c16f307c-c82d-4bee-abd8-7baeacce3655",
+              "name": "query.paciente",
+              "value": "={{ $json.query.paciente }}",
+              "type": "string"
+            },
+            {
+              "id": "556ac198-d546-4b49-8114-42cfad79aed0",
+              "name": "query.estado",
+              "value": "={{ $json.query.estado }}",
+              "type": "string"
+            },
+            {
+              "id": "3532e5a2-c21d-4deb-b8eb-f35a8c5e1c75",
+              "name": "query.tipo_notificacion",
+              "value": "={{ $json.query.tipo_notificacion }}",
+              "type": "string"
+            },
+            {
+              "id": "c5fefb08-23b3-4915-9019-a4d9488777d4",
+              "name": "query.mensaje",
+              "value": "=Hola {{ $json.query.paciente }}\nLe informamos que su consulta ha sido atendida exitosamente por nuestro equipo médico.\n\n📋 Plan de tratamiento:\n{{ $json.query.tratamiento }}\n\nSi tiene alguna duda o requiere asistencia adicional, estaremos gustosos de ayudarle.\n\nGracias por confiar en nosotros.",
+              "type": "string"
+            },
+            {
+              "id": "8d74e30c-f00d-4688-ae16-8337378cbc5e",
+              "name": "telefono9Digitos",
+              "value": "={{ $json.telefono9Digitos }}",
+              "type": "string"
+            },
+            {
+              "id": "3d174143-c27c-4c17-b0e8-d8734fa1eb90",
+              "name": "query.correo",
+              "value": "={{ $json.query.correo }}",
+              "type": "string"
+            },
+            {
+              "id": "894eba30-930c-4722-b67f-c9801824c577",
+              "name": "query.tratamiento",
+              "value": "={{ $json.query.tratamiento }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        32,
+        64
+      ],
+      "id": "0e2604d0-1bff-46ae-94d9-daea082e1cdb",
+      "name": "Edit Fields2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Extraer_NumTelefono": {
+      "main": [
+        [
+          {
+            "node": "¿Es Nuevo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook_SetMessage": {
+      "main": [
+        [
+          {
+            "node": "FiltraDatos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FiltraDatos": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request_Whatsapp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request_Whatsapp": {
+      "main": [
+        []
+      ]
+    },
+    "¿Es Nuevo?": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtrar datos": {
+      "main": [
+        [
+          {
+            "node": "Extraer_NumTelefono",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request_Whatsapp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request_Whatsapp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Notificacion Camunda": {
+      "main": [
+        [
+          {
+            "node": "Filtrar datos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6721bea3-9dbe-4244-a25c-b1bfc45007c2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9030ec0434ac6f2f77ffc933cc6e9f5682bbb2f427ab8491d1de219d5723724a"
+  },
+  "id": "lgvh55M2CuS72Lpj",
+  "tags": []
+}
